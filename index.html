@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <title>Neon Run — Parkour Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Neon Run platform game"></canvas>
+    <div id="crosshair" class="hidden" aria-hidden="true"><i></i><b></b></div>
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="brand">NEON<span>RUN</span></div>
+        <div id="level-label">LEVEL 01</div>
+      </div>
+      <div class="hud-center">
+        <div id="hearts" aria-label="Health"></div>
+        <div class="hud-stat">COINS <b id="coin-count">0</b></div>
+        <div class="hud-stat">TIME <b id="timer">00:00</b></div>
+        <div class="hud-stat">DEATHS <b id="death-count">0</b></div>
+      </div>
+      <div class="hud-right">
+        <button id="mute-button" class="icon-button" title="Toggle sound">♫</button>
+        <button id="pause-button" class="icon-button" title="Pause (Esc)">Ⅱ</button>
+      </div>
+    </header>
+    <div id="minimap" class="hidden" aria-label="Level map">
+      <span></span><i id="minimap-player"></i><b></b>
+    </div>
+    <div id="dash-meter"><span></span></div>
+    <div id="overlay" class="overlay">
+      <section id="main-menu" class="panel">
+        <p class="eyebrow">A NEON PARKOUR ADVENTURE</p>
+        <h1>NEON<span>RUN</span></h1>
+        <p class="subtitle">Your pace. Your path. Your run.</p>
+        <div class="menu-buttons">
+          <button class="primary" data-action="play">PLAY</button>
+          <button data-action="levels">LEVEL SELECT</button>
+          <button data-action="settings">SETTINGS</button>
+          <button data-action="controls">CONTROLS</button>
+        </div>
+        <p class="menu-foot">MOVE FREELY · FIND YOUR RHYTHM · REACH THE PORTAL</p>
+      </section>
+      <section id="level-menu" class="panel hidden">
+        <button class="back-button" data-action="home">← BACK</button>
+        <p class="eyebrow">CHOOSE YOUR RUN</p>
+        <h2>LEVEL SELECT</h2>
+        <div id="level-cards" class="level-cards"></div>
+      </section>
+      <section id="settings-menu" class="panel hidden">
+        <button class="back-button" data-action="home">← BACK</button>
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h2>SETTINGS</h2>
+        <label class="setting-row">Master volume <input id="volume-control" type="range" min="0" max="1" step="0.05" value="0.35"><span id="volume-value">35%</span></label>
+        <label class="setting-row">Speedrun mode <input id="speedrun-toggle" type="checkbox"></label>
+        <button id="settings-mute" data-action="mute">SOUND: ON</button>
+      </section>
+      <section id="controls-menu" class="panel hidden">
+        <button class="back-button" data-action="home">← BACK</button>
+        <p class="eyebrow">MOVEMENT IS YOURS</p>
+        <h2>CONTROLS</h2>
+        <div class="controls-grid">
+          <span>Move</span><b>W / A / S / D</b>
+          <span>Jump / double jump</span><b>SPACE / ↑</b>
+          <span>Dash</span><b>SHIFT</b>
+          <span>Shoot</span><b>J or CLICK</b>
+          <span>Look around</span><b>CLICK TO LOCK / RIGHT-DRAG</b>
+          <span>Zoom / reset view</span><b>WHEEL / C</b>
+          <span>Pause</span><b>ESC</b>
+          <span>Wall jump</span><b>JUMP beside a wall</b>
+        </div>
+      </section>
+      <section id="pause-menu" class="panel hidden">
+        <p class="eyebrow">TAKE A BREATHER</p><h2>PAUSED</h2>
+        <div class="menu-buttons">
+          <button class="primary" data-action="resume">RESUME</button>
+          <button data-action="restart">RESTART LEVEL</button>
+          <button data-action="home">MAIN MENU</button>
+        </div>
+      </section>
+      <section id="death-menu" class="panel hidden">
+        <p class="eyebrow">RUN ENDED</p><h2>TRY AGAIN?</h2>
+        <p id="death-message" class="subtitle">You’ll get it next time.</p>
+        <div class="menu-buttons">
+          <button class="primary" data-action="restart">RESTART LEVEL</button>
+          <button data-action="levels">LEVEL SELECT</button>
+          <button data-action="home">MAIN MENU</button>
+        </div>
+      </section>
+      <section id="complete-menu" class="panel hidden">
+        <p class="eyebrow">PORTAL REACHED</p><h2 id="complete-title">LEVEL COMPLETE</h2>
+        <p id="complete-stats" class="subtitle"></p>
+        <div class="menu-buttons">
+          <button id="next-level" class="primary" data-action="next">NEXT LEVEL</button>
+          <button data-action="levels">LEVEL SELECT</button>
+          <button data-action="home">MAIN MENU</button>
+        </div>
+      </section>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
